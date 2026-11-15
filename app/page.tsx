@@ -14,15 +14,13 @@ import { getSiteMedia } from "@/lib/media";
 export default function Home() {
   // Файлы из public/images определяются во время сборки
   const media = getSiteMedia();
-  const aboutMedia =
-    media.secondary ?? (media.gallery[0] ? { src: media.gallery[0], type: "image" as const } : null);
 
   return (
     <>
       <Header logo={media.logo} />
       <main>
         <Hero image={media.hero} />
-        <About media={aboutMedia} />
+        <About media={media.secondary} />
         <Groups />
         <Food />
         <Gallery images={media.gallery} />

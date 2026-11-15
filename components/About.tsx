@@ -22,27 +22,35 @@ export function About({ media }: { media: Media | null }) {
     <section id="about" className="relative bg-white py-14 sm:py-20 lg:py-24">
       <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
         {/* Фото */}
-        <Reveal className="relative order-2 mx-auto w-full max-w-[520px] lg:order-1">
-          <div className="absolute -left-4 -top-4 h-full w-full rounded-[40px] bg-sky-light sm:-left-6 sm:-top-6" aria-hidden />
-          <Star className="absolute -right-2 top-6 z-10 h-7 w-7 text-sun twinkle" />
-          <div className="relative aspect-[4/3.6] overflow-hidden rounded-[32px] rounded-tr-[90px] bg-gradient-to-br from-sky-light to-white shadow-[0_24px_50px_-28px_rgba(35,120,184,.6)] sm:rounded-[40px] sm:rounded-tr-[120px]">
+        <Reveal className="relative order-2 mx-auto w-full max-w-[300px] min-[400px]:max-w-[340px] sm:max-w-[400px] lg:order-1 lg:max-w-[430px]">
+          <div className="absolute -left-3 -top-3 h-full w-full rounded-[32px] bg-sky-light sm:-left-6 sm:-top-6 sm:rounded-[40px]" aria-hidden />
+          <div className="absolute -bottom-3 -right-3 h-24 w-24 rounded-full bg-sky/50 sm:-bottom-5 sm:-right-5 sm:h-32 sm:w-32" aria-hidden />
+          <Star className="absolute -right-2 top-6 z-10 h-6 w-6 text-sun twinkle sm:h-7 sm:w-7" />
+          <div
+            className="relative overflow-hidden rounded-[28px] rounded-tr-[70px] bg-gradient-to-br from-sky-light to-white shadow-[0_24px_50px_-28px_rgba(35,120,184,.6)] ring-4 ring-white sm:rounded-[40px] sm:rounded-tr-[110px]"
+            style={{ aspectRatio: media?.type === "image" ? `${media.width} / ${media.height}` : media ? "3 / 4" : "4 / 3.6" }}
+          >
             {media?.type === "video" ? (
               <video
-                src={media.src}
                 className="h-full w-full object-cover"
                 autoPlay
                 muted
                 loop
                 playsInline
+                controls
                 preload="metadata"
                 aria-label={t.about.photoAlt}
-              />
+              >
+                {media.sources.map((src) => (
+                  <source key={src} src={src} type={src.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+                ))}
+              </video>
             ) : media ? (
               <Image
                 src={media.src}
                 alt={t.about.photoAlt}
                 fill
-                sizes="(min-width:1024px) 520px, 92vw"
+                sizes="(min-width:1024px) 430px, (min-width:640px) 400px, 340px"
                 className="object-cover"
               />
             ) : (

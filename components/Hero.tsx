@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useLang } from "./LanguageProvider";
 import { SITE } from "@/lib/site";
+import type { Photo } from "@/lib/media";
 import { ArrowIcon, WhatsAppIcon } from "./Icons";
 import { Cloud, Rainbow, Star, Sun, Wave } from "./Decor";
 
-export function Hero({ image }: { image: string | null }) {
+export function Hero({ image }: { image: Photo | null }) {
   const { t } = useLang();
 
   return (
@@ -83,18 +84,28 @@ export function Hero({ image }: { image: string | null }) {
         </div>
 
         {/* Фото */}
-        <div className="fade-up relative order-1 mx-auto mt-8 w-full max-w-[420px] [animation-delay:200ms] sm:max-w-[520px] lg:mt-0 lg:max-w-none">
-          <Sun className="absolute -right-2 -top-6 z-20 w-20 sm:-right-4 sm:-top-10 sm:w-28" />
-          <Rainbow className="absolute -bottom-4 -left-3 z-20 w-24 drop-shadow-sm sm:-left-8 sm:w-36" />
+        <div className="fade-up relative order-1 mx-auto mt-8 w-full max-w-[440px] [animation-delay:200ms] sm:max-w-[540px] lg:mt-0 lg:max-w-none">
+          <Sun className="absolute -right-1 -top-7 z-20 w-16 sm:-right-4 sm:-top-10 sm:w-24 lg:w-28" />
+          <Rainbow className="absolute -bottom-4 -left-1 z-20 w-20 drop-shadow-sm sm:-left-6 sm:w-32 lg:w-36" />
 
-          <div className="blob-frame relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-white to-sky-light shadow-[0_30px_60px_-25px_rgba(35,120,184,.55)] ring-8 ring-white sm:aspect-[5/4]">
+          {/* Голубая «подложка» за фото */}
+          <div
+            aria-hidden
+            className="absolute inset-0 translate-x-2.5 translate-y-2.5 rotate-[2.5deg] rounded-[28px] bg-gradient-to-br from-sky to-blue/70 sm:translate-x-4 sm:translate-y-4 sm:rounded-[40px]"
+          />
+
+          <div
+            className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-white to-sky-light shadow-[0_30px_60px_-25px_rgba(35,120,184,.6)] ring-[6px] ring-white sm:rounded-[40px] sm:ring-8"
+            style={{ aspectRatio: image ? `${image.width} / ${image.height}` : "5 / 4" }}
+          >
             {image ? (
               <Image
-                src={image}
+                src={image.src}
                 alt={t.hero.photoAlt}
                 fill
                 preload
-                sizes="(min-width:1024px) 560px, (min-width:640px) 520px, 92vw"
+                quality={85}
+                sizes="(min-width:1240px) 580px, (min-width:1024px) 46vw, (min-width:640px) 540px, 92vw"
                 className="object-cover"
               />
             ) : (

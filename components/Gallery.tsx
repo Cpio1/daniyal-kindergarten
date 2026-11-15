@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "./LanguageProvider";
 import { SITE } from "@/lib/site";
+import type { Photo } from "@/lib/media";
 import { Reveal } from "./Reveal";
 import { SectionTitle } from "./SectionTitle";
 import { Cloud, Star, Wave } from "./Decor";
@@ -11,18 +12,7 @@ import { ChevronIcon, CloseIcon, ImageIcon, InstagramIcon } from "./Icons";
 
 const INITIAL = 6;
 
-/* Узор «мозаики» (повторяется каждые 6 фото и заполняет сетку без пустот):
-   мобильный — 2 колонки, планшет — 3 ровные колонки, десктоп — 4 колонки */
-const SPAN = [
-  "row-span-2 sm:row-span-1 lg:col-span-2 lg:row-span-2",
-  "",
-  "",
-  "col-span-2 sm:col-span-1 lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-];
-
-export function Gallery({ images }: { images: string[] }) {
+export function Gallery({ images }: { images: Photo[] }) {
   const { t } = useLang();
   const [expanded, setExpanded] = useState(false);
   const [index, setIndex] = useState<number | null>(null);
@@ -38,8 +28,8 @@ export function Gallery({ images }: { images: string[] }) {
     <section id="gallery" ref={sectionRef} className="relative overflow-hidden bg-sky-light">
       <Wave fill="#DDF3FF" className="bg-white" />
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <Cloud className="float-slow absolute right-[-30px] top-24 w-36 text-white" />
-        <Star className="twinkle absolute left-[8%] top-32 h-5 w-5 text-sun" />
+        <Cloud className="float-slow absolute right-[-30px] top-20 w-20 text-white sm:top-24 sm:w-36" />
+        <Star className="twinkle absolute left-[6%] top-28 h-4 w-4 text-sun sm:left-[8%] sm:top-32 sm:h-5 sm:w-5" />
       </div>
 
       <div className="relative mx-auto max-w-[1240px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
@@ -65,26 +55,21 @@ export function Gallery({ images }: { images: string[] }) {
           </Reveal>
         ) : (
           <>
-            <ul className="mt-9 grid grid-flow-dense auto-rows-[150px] grid-cols-2 gap-2.5 sm:auto-rows-[200px] sm:grid-cols-3 sm:gap-4 lg:auto-rows-[210px] lg:grid-cols-4">
-              {visible.map((src, i) => (
-                <Reveal
-                  as="li"
-                  key={src}
-                  delay={(i % INITIAL) * 60}
-                  className={SPAN[i % 6]}
-                >
+            <ul className="mx-auto mt-8 grid max-w-[1100px] grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:mt-10 sm:gap-5 md:grid-cols-3 lg:gap-6">
+              {visible.map((img, i) => (
+                <Reveal as="li" key={img.src} delay={(i % INITIAL) * 60} className="min-w-0">
                   <button
                     type="button"
                     onClick={() => setIndex(i)}
                     aria-label={t.gallery.photo(i + 1)}
-                    className="group relative block h-full w-full overflow-hidden rounded-[20px] bg-white shadow-[0_14px_30px_-22px_rgba(35,120,184,.8)] sm:rounded-[28px]"
+                    className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-white shadow-[0_14px_30px_-20px_rgba(35,120,184,.8)] ring-[3px] ring-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-22px_rgba(35,120,184,.9)] focus-visible:outline-none focus-visible:ring-blue sm:rounded-[28px] sm:ring-4"
                   >
                     <Image
-                      src={src}
+                      src={img.src}
                       alt={`${t.brand} — ${t.gallery.photo(i + 1)}`}
                       fill
-                      sizes="(min-width:1024px) 40vw, (min-width:640px) 33vw, 50vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      sizes="(min-width:1100px) 350px, (min-width:768px) 31vw, (min-width:360px) 46vw, 92vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-blue/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     <span className="absolute bottom-3 right-3 grid h-9 w-9 scale-75 place-items-center rounded-full bg-white/90 text-blue opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100">
@@ -128,7 +113,7 @@ function Lightbox({
   index,
   setIndex,
 }: {
-  images: string[];
+  images: Photo[];
   index: number;
   setIndex: (i: number | null) => void;
 }) {
@@ -191,11 +176,12 @@ function Lightbox({
       <div className="relative flex-1 px-2 pb-4 sm:px-20 sm:pb-8">
         <div className="relative h-full w-full" onClick={(e) => e.stopPropagation()}>
           <Image
-            key={images[index]}
-            src={images[index]}
+            key={images[index].src}
+            src={images[index].src}
             alt={`${t.brand} — ${t.gallery.photo(index + 1)}`}
             fill
             sizes="100vw"
+            quality={85}
             className="lightbox-img object-contain"
           />
         </div>
