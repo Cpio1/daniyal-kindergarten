@@ -25,16 +25,16 @@ export function Gallery({ images }: { images: Photo[] }) {
   };
 
   return (
-    <section id="gallery" ref={sectionRef} className="relative overflow-hidden bg-sky-light">
-      <Wave fill="#DDF3FF" className="bg-white" />
+    <section id="gallery" ref={sectionRef} data-scroll-fit className="relative overflow-hidden bg-sky-light">
+      <Wave fill="#DDF3FF" className="h-8! bg-white md:h-12!" />
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <Cloud className="float-slow absolute right-[-30px] top-20 w-20 text-white sm:top-24 sm:w-36" />
-        <Star className="twinkle absolute left-[6%] top-28 h-4 w-4 text-sun sm:left-[8%] sm:top-32 sm:h-5 sm:w-5" />
+        <Cloud className="float-slow absolute right-[-24px] top-14 w-16 text-white sm:top-20 sm:w-28" />
+        <Star className="twinkle absolute left-[6%] top-20 h-3.5 w-3.5 text-sun sm:left-[8%] sm:top-24 sm:h-4 sm:w-4" />
       </div>
 
-      <div className="relative mx-auto max-w-[1240px] px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+      <div data-scroll-content className="relative mx-auto max-w-[1240px] px-4 py-8 sm:px-6 sm:py-12 lg:py-14">
         <Reveal>
-          <SectionTitle eyebrow={t.gallery.eyebrow} title={t.gallery.title} text={t.gallery.text} />
+          <SectionTitle eyebrow={t.gallery.eyebrow} title={t.gallery.title} text={t.gallery.text} compact />
         </Reveal>
 
         {images.length === 0 ? (
@@ -55,24 +55,24 @@ export function Gallery({ images }: { images: Photo[] }) {
           </Reveal>
         ) : (
           <>
-            <ul className="mx-auto mt-8 grid max-w-[1100px] grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:mt-10 sm:gap-5 md:grid-cols-3 lg:gap-6">
+            <ul className="mx-auto mt-6 grid max-w-[1100px] grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:mt-8 sm:gap-4 md:grid-cols-3 lg:mt-6 lg:max-w-[780px] lg:gap-5">
               {visible.map((img, i) => (
                 <Reveal as="li" key={img.src} delay={(i % INITIAL) * 60} className="min-w-0">
                   <button
                     type="button"
                     onClick={() => setIndex(i)}
                     aria-label={t.gallery.photo(i + 1)}
-                    className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-white shadow-[0_14px_30px_-20px_rgba(35,120,184,.8)] ring-[3px] ring-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_40px_-22px_rgba(35,120,184,.9)] focus-visible:outline-none focus-visible:ring-blue sm:rounded-[28px] sm:ring-4"
+                    className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-white shadow-[0_12px_26px_-20px_rgba(35,120,184,.8)] ring-[3px] ring-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_36px_-22px_rgba(35,120,184,.9)] focus-visible:outline-none focus-visible:ring-blue sm:rounded-[24px] md:aspect-square"
                   >
                     <Image
                       src={img.src}
                       alt={`${t.brand} — ${t.gallery.photo(i + 1)}`}
                       fill
-                      sizes="(min-width:1100px) 350px, (min-width:768px) 31vw, (min-width:360px) 46vw, 92vw"
+                      sizes="(min-width:1024px) 250px, (min-width:768px) 31vw, (min-width:360px) 46vw, 92vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-blue/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                    <span className="absolute bottom-3 right-3 grid h-9 w-9 scale-75 place-items-center rounded-full bg-white/90 text-blue opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100">
+                    <span className="absolute bottom-2.5 right-2.5 grid h-8 w-8 scale-75 place-items-center rounded-full bg-white/90 text-blue opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100">
                       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
                         <circle cx="11" cy="11" r="7" />
                         <path d="m20 20-4-4M11 8v6M8 11h6" />
@@ -84,12 +84,12 @@ export function Gallery({ images }: { images: Photo[] }) {
             </ul>
 
             {images.length > INITIAL && (
-              <div className="mt-8 text-center">
+              <div className="mt-6 text-center sm:mt-8">
                 <button
                   type="button"
                   onClick={toggle}
                   aria-expanded={expanded}
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-blue px-7 text-[15px] font-bold text-white shadow-[0_12px_24px_-12px_rgba(35,120,184,.9)] transition hover:-translate-y-0.5 hover:bg-blue-dark"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-blue px-6 text-[14px] font-bold sm:h-12 sm:px-7 sm:text-[15px] text-white shadow-[0_12px_24px_-12px_rgba(35,120,184,.9)] transition hover:-translate-y-0.5 hover:bg-blue-dark"
                 >
                   {expanded ? t.gallery.less : `${t.gallery.more} (+${images.length - INITIAL})`}
                   <ChevronIcon className={`h-4 w-4 transition-transform ${expanded ? "-rotate-90" : "rotate-90"}`} />
@@ -99,7 +99,7 @@ export function Gallery({ images }: { images: Photo[] }) {
           </>
         )}
       </div>
-      <Wave fill="#ffffff" />
+      <Wave fill="#ffffff" className="h-8! md:h-12!" />
 
       {index !== null && (
         <Lightbox images={images} index={index} setIndex={setIndex} />

@@ -6,18 +6,21 @@ export function SectionTitle({
   text,
   align = "center",
   light = false,
+  compact = false,
 }: {
   eyebrow: string;
   title: string;
   text?: string;
   align?: "center" | "left";
   light?: boolean;
+  /** Уменьшенный вариант для плотных разделов («Балабақша туралы», «Галерея»). */
+  compact?: boolean;
 }) {
   const center = align === "center";
   return (
     <div className={`${center ? "mx-auto text-center" : "text-center lg:text-left"} max-w-2xl`}>
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-extrabold uppercase tracking-[0.14em] ${
+        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 ${compact ? "text-[11px] sm:text-[12px]" : "text-[12px]"} font-extrabold uppercase tracking-[0.14em] ${
           light ? "bg-white/20 text-white" : "bg-sky-light text-blue"
         }`}
       >
@@ -25,14 +28,16 @@ export function SectionTitle({
         {eyebrow}
       </span>
       <h2
-        className={`mt-3 font-display text-[26px] font-black leading-tight tracking-tight sm:text-[34px] lg:text-[38px] ${
+        className={`font-display font-black leading-tight tracking-tight ${
+          compact ? "mt-2.5 text-[22px] min-[400px]:text-[24px] sm:text-[28px] lg:text-[32px]" : "mt-3 text-[26px] sm:text-[34px] lg:text-[38px]"
+        } ${
           light ? "text-white" : "text-ink"
         }`}
       >
         {title}
       </h2>
       {text && (
-        <p className={`mt-3 text-[15px] leading-relaxed sm:text-[16px] ${light ? "text-white/90" : "text-ink/70"}`}>
+        <p className={`leading-relaxed ${compact ? "mt-2 text-[14px] sm:text-[15px]" : "mt-3 text-[15px] sm:text-[16px]"} ${light ? "text-white/90" : "text-ink/70"}`}>
           {text}
         </p>
       )}
