@@ -20,7 +20,7 @@ export const SITE = {
    * Пока пусто — на сайте показывается «скоро будет добавлено».
    * Пример: "https://drive.google.com/drive/folders/XXXXXXXX"
    */
-  documentsUrl: "",
+  documentsUrl: "https://drive.google.com/drive/folders/1FaSLdSKp8pD1Cn4D_0CcsmnLiJjMyn8z?usp=sharing",
 
   /**
    * Точные координаты для карты 2GIS.
