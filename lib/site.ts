@@ -3,6 +3,16 @@
  * Меняйте значения здесь — они автоматически применятся во всех разделах сайта.
  */
 
+/**
+ * Подпапка сайта на хостинге (см. next.config.ts). На GitHub Pages — "/daniyal-kindergarten",
+ * на собственном домене — "". next/image, <video> и manifest НЕ добавляют её сами,
+ * поэтому все пути к файлам из public/ строим через withBasePath().
+ */
+export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
+
+/** "/images/a.jpg" → "/daniyal-kindergarten/images/a.jpg" */
+export const withBasePath = (p: string) => `${BASE_PATH}${p.startsWith("/") ? p : `/${p}`}`;
+
 export const SITE = {
   legalName: "ТОО «Маткасым» детский сад «Даниял»",
   phoneDisplay: "+7 700 088 83 15",
@@ -40,7 +50,7 @@ export const SITE = {
   twoGisFirmId: "",
 
   /** Адрес сайта после деплоя (используется для SEO). */
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://daniyal-balabakshasy.vercel.app",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://cpio1.github.io/daniyal-kindergarten").replace(/\/+$/, ""),
 } as const;
 
 export const ADDRESS = {

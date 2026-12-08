@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { withBasePath } from "./site";
 
 /**
  * Сканирует public/images во время сборки и возвращает только реально
@@ -105,7 +106,7 @@ function toPhoto(file: string): (Photo & { hash: string }) | null {
     const size = readSize(buf);
     if (!size || !size.width || !size.height) return null;
     return {
-      src: `/images/${file}`,
+      src: withBasePath(`/images/${file}`),
       ...size,
       hash: crypto.createHash("md5").update(buf).digest("hex"),
     };
@@ -127,7 +128,7 @@ export function getSiteMedia(): SiteMedia {
   const secondImg = secondImgFile ? toPhoto(secondImgFile) : null;
 
   const secondary: Media | null = videos.length
-    ? { type: "video", src: `/images/${videos[0]}`, sources: videos.map((v) => `/images/${v}`) }
+    ? { type: "video", src: withBasePath(`/images/${videos[0]}`), sources: videos.map((v) => withBasePath(`/images/${v}`)) }
     : secondImg
       ? { type: "image", ...strip(secondImg) }
       : null;
@@ -151,7 +152,7 @@ export function getSiteMedia(): SiteMedia {
   const logoFile = find(files, "logo", ["png", "svg", "webp"]);
 
   return {
-    logo: logoFile ? `/images/${logoFile}` : null,
+    logo: logoFile ? withBasePath(`/images/${logoFile}`) : null,
     hero: hero ? strip(hero) : null,
     secondary,
     gallery,
